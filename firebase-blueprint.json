@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized business administrator keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Editable business profile, Wi-Fi credentials, Staff PIN, and QR Hub links.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 240 },
+        "primaryPhone": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "secondaryPhone": { "type": "string", "maxLength": 15 },
+        "isOpen": { "type": "boolean" },
+        "wifiSsid": { "type": "string", "maxLength": 80 },
+        "wifiPassword": { "type": "string", "maxLength": 80 },
+        "googleReviewUrl": { "type": "string", "maxLength": 500 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "staffPin": { "type": "string", "minLength": 4, "maxLength": 6 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "primaryPhone", "isOpen", "wifiSsid", "wifiPassword", "staffPin", "updatedAt"]
+    },
+    "LoyaltyCardConfig": {
+      "title": "LoyaltyCardConfig",
+      "description": "Dynamic loyalty card template created in Card Builder & Studio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["stamp", "points", "vip", "coupon"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "rewardDescription": { "type": "string", "maxLength": 300 },
+        "terms": { "type": "string", "maxLength": 500 },
+        "theme": { "type": "string", "enum": ["royal-gold", "emerald-luxury", "midnight-blue", "crimson-velvet"] },
+        "active": { "type": "boolean" },
+        "totalStamps": { "type": "number" },
+        "stampIcon": { "type": "string", "enum": ["Crown", "Star", "Utensils", "Coffee", "Flame"] },
+        "pointsPerUnit": { "type": "number" },
+        "spendUnit": { "type": "number" },
+        "couponBenefit": { "type": "string", "maxLength": 160 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "theme", "active", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer wallet account keyed by 10-digit mobile number.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "memberId": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^GR-[0-9]{4,10}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "totalVisits": { "type": "number" },
+        "totalSpend": { "type": "number" },
+        "totalRewardsRedeemed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "name", "mobile", "totalVisits", "totalSpend", "totalRewardsRedeemed", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable per-card wallet audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "memberId": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "cardId": { "type": "string", "maxLength": 128 },
+        "cardTitle": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "enum": ["stamp_added", "points_added", "reward_redeemed", "coupon_redeemed"] },
+        "stampsDelta": { "type": "number" },
+        "pointsDelta": { "type": "number" },
+        "billAmount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerId", "customerName", "cardId", "action", "createdAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Pure Veg & Paneer menu dish in Counter QR Hub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Paneer Specials", "Starters", "Main Course", "Breads & Rice", "Beverages & Combos"] },
+        "price": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "isBestseller": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "price", "isBestseller", "available", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Active deals banner displayed in Counter QR Hub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "active", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin users keyed by Firebase Auth UID."
+    },
+    "/business_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Singleton business profile and QR Hub configuration (default)."
+    },
+    "/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/LoyaltyCardConfig" },
+      "description": "Loyalty cards built in Card Studio."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer wallet accounts keyed by 10-digit mobile number."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable transaction audit log."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Digital Pure Veg & Paneer menu items."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Active promotional deals."
+    }
+  }
+}

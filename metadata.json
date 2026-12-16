@@ -1,0 +1,6 @@
+{
+  "name": "Gurmeet Royal Stay & Rasoi — Digital Loyalty & QR Hub",
+  "description": "Digital Loyalty Card Wallet, Multi-Card Studio, and All-in-One Counter QR Hub for Gurmeet Royal Stay & Rasoi, Railon Road, Near Bijendra Hospital, Ropar.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
